@@ -37,6 +37,8 @@ jobs:
           done
           pip install -q "psycopg-pool==3.3.3"
           AGE_TEST_URL=postgresql://age:ci@127.0.0.1:55432/memory pytest -q tests/test_memory_age.py
+      - name: Test coding-agent connection translations
+        run: node --test tests/js/connect-translations.test.mjs
       - name: Check JS syntax
         run: |
           for f in central/app/static/*.js; do node --check "$f"; done
